@@ -1,0 +1,1021 @@
+ {
+    "name": "DK",
+    "email": "dk@gmail.com",
+    "password": "password123"
+}
+{
+    "name": "David",
+    "email": "david@gmail.com",
+    "password": "hello123"
+}
+
+{
+    "name": "Owner",
+    "email": "owner@gmail.com",
+    "password": "ownerr"
+}
+{
+    "name": "Member",
+    "email": "member@gmail.com",
+    "password": "member"
+}
+{
+    "name": "Manager",
+    "email": "manager@gmail.com",
+    "password": "manager"
+}
+
+{
+    "name": "Owner2",
+    "email": "owner2@gmail.com",
+    "password": "ownerr2"
+}
+{
+    "name": "Member2",
+    "email": "member2@gmail.com",
+    "password": "member2"
+}
+{
+    "name": "Manager2",
+    "email": "manager2@gmail.com",
+    "password": "manager2"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+==============================RSET API END POINST==========================================================
+Absolutely. Based on everything we've built together, below is the **complete REST API documentation** for your backend. This is enough for any React, Angular, Vue, Flutter, Android, or iOS developer to build the UI.
+
+---
+
+# Base URL
+
+```http
+http://localhost:8080
+```
+
+---
+
+# Authentication
+
+## Register
+
+```http
+POST /api/auth/register
+```
+
+### Request
+
+```json
+{
+  "name": "Deepak Kumar",
+  "email": "deepak@gmail.com",
+  "password": "Password@123"
+}
+```
+
+### Response
+
+```json
+{
+  "id": 1,
+  "name": "Deepak Kumar",
+  "email": "deepak@gmail.com",
+  "role": "USER",
+  "createdAt": "2026-07-28T10:20:45"
+}
+```
+
+---
+
+## Login
+
+```http
+POST /api/auth/login
+```
+
+### Request
+
+```json
+{
+  "email": "manager@gmail.com",
+  "password": "password"
+}
+```
+
+### Response
+
+```json
+{
+  "token": "JWT_TOKEN",
+  "type": "Bearer"
+}
+```
+
+---
+
+# Authorization
+
+All APIs except register/login require:
+
+```http
+Authorization: Bearer <JWT_TOKEN>
+```
+
+---
+
+# Personal Dashboard
+
+## Dashboard
+
+```http
+GET /api/dashboard
+```
+
+Response
+
+```json
+{
+  "totalProjects": 5,
+  "totalAssignedTasks": 12,
+  "todoTasks": 4,
+  "inProgressTasks": 3,
+  "inReviewTasks": 2,
+  "doneTasks": 3,
+  "overdueTasks": 1
+}
+```
+
+---
+
+# Projects
+
+## Create Project
+
+```http
+POST /api/projects
+```
+
+Request
+
+```json
+{
+  "name": "CRM System",
+  "description": "Customer Management"
+}
+```
+
+---
+
+## Get All Projects
+
+```http
+GET /api/projects
+```
+
+---
+
+## Get Project
+
+```http
+GET /api/projects/{projectId}
+```
+
+---
+
+## Update Project
+
+```http
+PUT /api/projects/{projectId}
+```
+
+---
+
+## Delete Project
+
+```http
+DELETE /api/projects/{projectId}
+```
+
+---
+
+# Project Members
+
+## Add Member
+
+```http
+POST /api/projects/{projectId}/members
+```
+
+Request
+
+```json
+{
+  "userId": 6,
+  "projectRole": "MEMBER"
+}
+```
+
+---
+
+## Get Members
+
+```http
+GET /api/projects/{projectId}/members
+```
+
+---
+
+## Update Member Role
+
+```http
+PUT /api/projects/{projectId}/members/{memberId}
+```
+
+Request
+
+```json
+{
+  "projectRole": "MANAGER"
+}
+```
+
+---
+
+## Remove Member
+
+```http
+DELETE /api/projects/{projectId}/members/{memberId}
+```
+
+---
+
+# Project Dashboard
+
+```http
+GET /api/projects/{projectId}/dashboard
+```
+
+Response
+
+```json
+{
+  "totalMembers": 5,
+  "totalTasks": 25,
+  "todoTasks": 6,
+  "inProgressTasks": 8,
+  "inReviewTasks": 3,
+  "doneTasks": 8,
+  "overdueTasks": 2,
+  "unassignedTasks": 1
+}
+```
+
+---
+
+# Tasks
+
+## Create Task
+
+```http
+POST /api/projects/{projectId}/tasks
+```
+
+Request
+
+```json
+{
+  "title": "Design Login Page",
+  "description": "React UI",
+  "priority": "HIGH",
+  "dueDate": "2026-08-05",
+  "assignedTo": 6
+}
+```
+
+---
+
+## Get Tasks
+
+Supports
+
+```text
+Pagination
+Sorting
+Searching
+Filtering
+```
+
+```http
+GET /api/projects/{projectId}/tasks
+```
+
+Query Parameters
+
+```text
+page=0
+size=10
+sortBy=createdAt
+direction=desc
+
+status=TODO
+
+priority=HIGH
+
+assignedTo=6
+
+keyword=login
+```
+
+Example
+
+```http
+GET /api/projects/3/tasks?page=0&size=10&status=TODO&priority=HIGH&keyword=login
+```
+
+---
+
+## Get Task Details
+
+```http
+GET /api/projects/{projectId}/tasks/{taskId}
+```
+
+---
+
+## Update Task
+
+```http
+PUT /api/projects/{projectId}/tasks/{taskId}
+```
+
+---
+
+## Delete Task
+
+```http
+DELETE /api/projects/{projectId}/tasks/{taskId}
+```
+
+---
+
+# My Tasks
+
+## My Tasks
+
+```http
+GET /api/tasks/my
+```
+
+Supports pagination.
+
+---
+
+## Due Soon
+
+```http
+GET /api/tasks/my/due-soon
+```
+
+---
+
+## Overdue
+
+```http
+GET /api/tasks/my/overdue
+```
+
+---
+
+# Task Comments
+
+## Add Comment
+
+```http
+POST /api/projects/{projectId}/tasks/{taskId}/comments
+```
+
+Request
+
+```json
+{
+  "comment": "Completed UI"
+}
+```
+
+---
+
+## Get Comments
+
+```http
+GET /api/projects/{projectId}/tasks/{taskId}/comments
+```
+
+---
+
+## Update Comment
+
+```http
+PUT /api/projects/{projectId}/tasks/{taskId}/comments/{commentId}
+```
+
+---
+
+## Delete Comment
+
+```http
+DELETE /api/projects/{projectId}/tasks/{taskId}/comments/{commentId}
+```
+
+---
+
+# Task Activities
+
+## Get Activity History
+
+```http
+GET /api/projects/{projectId}/tasks/{taskId}/activities
+```
+
+---
+
+# Roles
+
+Application Roles
+
+```text
+ADMIN
+USER
+```
+
+Project Roles
+
+```text
+OWNER
+MANAGER
+MEMBER
+```
+
+---
+
+# Task Status
+
+```text
+TODO
+IN_PROGRESS
+IN_REVIEW
+DONE
+```
+
+---
+
+# Priority
+
+```text
+LOW
+MEDIUM
+HIGH
+CRITICAL
+```
+
+---
+
+# Authentication Errors
+
+## 400
+
+Validation Error
+
+```json
+{
+  "status":400,
+  "message":"Due date cannot be in the past"
+}
+```
+
+---
+
+## 401
+
+Unauthorized
+
+```json
+{
+  "status":401,
+  "message":"Unauthorized"
+}
+```
+
+---
+
+## 403
+
+Forbidden
+
+```json
+{
+  "status":403,
+  "message":"Access Denied"
+}
+```
+
+---
+
+## 404
+
+Not Found
+
+```json
+{
+  "status":404,
+  "message":"Project not found"
+}
+```
+
+---
+
+## 409
+
+Duplicate
+
+```json
+{
+  "status":409,
+  "message":"Email already registered"
+}
+```
+
+---
+
+# Suggested UI Pages
+
+| Page              | APIs Used                                                                 |
+| ----------------- | ------------------------------------------------------------------------- |
+| Login             | `POST /api/auth/login`                                                    |
+| Register          | `POST /api/auth/register`                                                 |
+| Dashboard         | `GET /api/dashboard`                                                      |
+| Project List      | `GET /api/projects`                                                       |
+| Create Project    | `POST /api/projects`                                                      |
+| Edit Project      | `GET`, `PUT /api/projects/{id}`                                           |
+| Project Dashboard | `GET /api/projects/{id}/dashboard`                                        |
+| Members           | `GET`, `POST`, `PUT`, `DELETE /api/projects/{id}/members`                 |
+| Task List         | `GET /api/projects/{id}/tasks`                                            |
+| Create Task       | `POST /api/projects/{id}/tasks`                                           |
+| Edit Task         | `GET`, `PUT /api/projects/{id}/tasks/{taskId}`                            |
+| Task Comments     | `GET`, `POST`, `PUT`, `DELETE /api/projects/{id}/tasks/{taskId}/comments` |
+| Task Activity     | `GET /api/projects/{id}/tasks/{taskId}/activities`                        |
+| My Tasks          | `GET /api/tasks/my`                                                       |
+| Due Soon          | `GET /api/tasks/my/due-soon`                                              |
+| Overdue           | `GET /api/tasks/my/overdue`                                               |
+
+## Overall Architecture
+
+```text
+Authentication
+├── Register
+└── Login
+
+Dashboard
+├── Personal Dashboard
+└── Project Dashboard
+
+Projects
+├── CRUD
+├── Members
+└── Dashboard
+
+Tasks
+├── CRUD
+├── Search
+├── Filter
+├── Pagination
+├── Comments
+├── Activities
+└── Assignment
+
+Personal
+├── My Tasks
+├── Due Soon
+└── Overdue
+```
+
+This API surface is comprehensive enough for a frontend developer to implement a complete Team & Task Management UI without needing additional backend endpoints.
+
+
+===================UI ARHITECTURE=================================
+I recommend **continuing in this same chat**.
+
+Why?
+
+* ✅ I already know your backend architecture.
+* ✅ I know all your APIs and endpoint structure.
+* ✅ I know your DTOs, security, roles, dashboards, and lookup services.
+* ✅ I can keep the React frontend consistent with your backend without you having to explain everything again.
+
+A new chat would lose all of that context, and we'd spend time re-establishing it.
+
+---
+
+# Complete React UI Architecture
+
+```
+teamflow-ui/
+│
+├── public/
+│
+├── src/
+│
+├── api/
+│   ├── axios.js
+│   ├── authApi.js
+│   ├── projectApi.js
+│   ├── taskApi.js
+│   ├── memberApi.js
+│   ├── commentApi.js
+│   ├── dashboardApi.js
+│   └── userApi.js
+│
+├── assets/
+│
+├── components/
+│   ├── common/
+│   │     Button
+│   │     Loader
+│   │     ConfirmDialog
+│   │     Pagination
+│   │     EmptyState
+│   │     SearchBar
+│   │
+│   ├── layout/
+│   │     Navbar
+│   │     Sidebar
+│   │     Footer
+│   │     PageHeader
+│   │
+│   ├── dashboard/
+│   │     StatCard
+│   │     RecentTasks
+│   │
+│   ├── project/
+│   │     ProjectCard
+│   │     ProjectForm
+│   │
+│   ├── task/
+│   │     TaskCard
+│   │     TaskForm
+│   │     TaskFilter
+│   │
+│   ├── member/
+│   │     MemberCard
+│   │
+│   ├── comment/
+│   │     CommentList
+│   │     CommentForm
+│   │
+│   └── profile/
+│         ProfileForm
+│
+├── context/
+│     AuthContext
+│
+├── hooks/
+│
+├── pages/
+│
+│   auth/
+│       Login
+│       Register
+│
+│   dashboard/
+│       Dashboard
+│
+│   projects/
+│       ProjectList
+│       ProjectCreate
+│       ProjectEdit
+│       ProjectDetails
+│       ProjectDashboard
+│
+│   members/
+│       ProjectMembers
+│
+│   tasks/
+│       TaskList
+│       TaskCreate
+│       TaskEdit
+│       TaskDetails
+│       MyTasks
+│       DueSoon
+│       Overdue
+│
+│   comments/
+│       TaskComments
+│
+│   activity/
+│       TaskActivity
+│
+│   profile/
+│       MyProfile
+│       ChangePassword
+│
+│   settings/
+│       Settings
+│
+│   errors/
+│       401
+│       403
+│       404
+│
+├── routes/
+│     AppRoutes
+│     ProtectedRoute
+│
+├── utils/
+│     constants
+│     helpers
+│
+├── App.jsx
+└── main.jsx
+```
+
+---
+
+# Complete UI Pages
+
+## Authentication
+
+* Login
+* Register
+* Logout
+
+---
+
+## Dashboard
+
+* Personal Dashboard
+* Statistics Cards
+* Quick Navigation
+* Recent Tasks
+
+---
+
+## Projects
+
+* Project List
+* Create Project
+* Edit Project
+* Delete Project
+* View Project
+* Project Dashboard
+
+---
+
+## Members
+
+* Member List
+* Add Member
+* Update Role
+* Remove Member
+
+---
+
+## Tasks
+
+* Task List
+* Create Task
+* Edit Task
+* Delete Task
+* Task Details
+* Assign User
+* Search
+* Filter
+* Sort
+* Pagination
+
+---
+
+## Comments
+
+* View Comments
+* Add Comment
+* Edit Comment
+* Delete Comment
+
+---
+
+## Activity
+
+* Task Activity Timeline
+
+---
+
+## Personal
+
+* My Tasks
+* Due Soon
+* Overdue
+
+---
+
+# User Profile (Recommended)
+
+Even though your backend currently has only basic user fields, design the UI so it can grow later.
+
+## Profile Page
+
+```
+Avatar
+
+Full Name
+
+Email
+
+Phone Number
+
+Date of Birth
+
+Gender
+
+Address
+
+City
+
+State
+
+Country
+
+Zip Code
+
+Role
+
+Account Created
+
+Last Updated
+```
+
+Initially, fields not yet supported by the backend can simply be omitted or shown once you implement them.
+
+---
+
+## Profile Actions
+
+* Update Profile
+* Change Password
+* Upload Profile Picture (future)
+* Delete Account (future)
+
+---
+
+# Settings Page
+
+Future ready
+
+```
+Theme
+
+Language
+
+Notification Settings
+
+Email Preferences
+
+SMS Preferences
+
+Privacy
+
+Security
+```
+
+---
+
+# Navigation
+
+```
+Dashboard
+
+Projects
+
+My Tasks
+
+Due Soon
+
+Overdue
+
+Profile
+
+Settings
+
+Logout
+```
+
+---
+
+# Project Details Page
+
+Tabs
+
+```
+Overview
+
+Tasks
+
+Members
+
+Dashboard
+```
+
+---
+
+# Task Details Page
+
+Tabs
+
+```
+Details
+
+Comments
+
+Activity
+```
+
+---
+
+# Future Modules
+
+These can be added without redesigning the UI:
+
+```
+Notifications
+
+Calendar
+
+Meetings
+
+Team Chat
+
+File Uploads
+
+Reports
+
+Admin Panel
+
+Analytics
+
+User Management
+
+Email Center
+```
+
+---
+
+# UI Theme
+
+Use **Material UI** with:
+
+* Clean white/light theme
+* Primary color: Blue
+* Responsive layout
+* Left sidebar
+* Top navigation bar
+* Cards for dashboards
+* Data tables for lists
+* Dialogs for create/edit forms
+* Snackbars for success/error messages
+
+---
+
+## Development Plan
+
+We'll build the frontend in this order:
+
+1. Create React project (Vite)
+2. Install dependencies
+3. Folder structure
+4. Authentication (JWT)
+5. Protected routes
+6. Layout (Navbar + Sidebar)
+7. Dashboard
+8. Projects
+9. Members
+10. Tasks
+11. Comments
+12. Activity
+13. My Tasks
+14. User Profile
+15. Settings
+16. Final polish (loading states, error handling, responsive UI)
+
+By the end, you'll have a complete **full-stack TeamFlow application** with a professional backend and a modern React frontend suitable for showcasing in your portfolio and discussing in interviews.
+
+
+
