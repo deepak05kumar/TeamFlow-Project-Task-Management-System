@@ -1,0 +1,83 @@
+D:\Naresh_IT_Program\JAVA\ADV_JAVA\Adv_Java_Project>npm create vite@latest teamflow-ui
+
+> npx
+> create-vite teamflow-ui
+
+|
+o  Select a framework:
+|  React
+|
+o  Select a variant:
+|  JavaScript
+|
+o  Which linter to use?
+|  ESLint
+|
+o  Install with npm and start now?
+|  Yes
+|
+o  Scaffolding project in D:\Naresh_IT_Program\JAVA\ADV_JAVA\Adv_Java_Project\teamflow-ui...
+|
+o  Installing dependencies with npm...
+
+added 135 packages, and audited 136 packages in 21s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+|
+o  Starting dev server...
+
+> teamflow-ui@0.0.0 dev
+> vite
+
+
+  VITE v8.1.5  ready in 449 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+h
+  Shortcuts
+  press r + enter to restart the server
+  press u + enter to show server url
+  press o + enter to open in browser
+  press c + enter to clear console
+  press q + enter to quit
+r
+7:13:14 pm [vite] server restarted.
+Terminate batch job (Y/N)? n
+
+D:\Naresh_IT_Program\JAVA\ADV_JAVA\Adv_Java_Project>
+=========================================================================
+Step 2
+
+Open project
+
+cd teamflow-ui
+Step 3
+
+Install dependencies
+
+npm install
+Step 4
+
+Install required libraries
+
+npm install react-router-dom axios @mui/material @emotion/react @emotion/styled @mui/icons-material
+Step 5
+
+Install development tools
+
+npm install -D eslint prettier
+Final Folder Structure
+
+Create this structure before writing any code.
+
+===========START APPLICATION
+D:\Naresh_IT_Program\JAVA\ADV_JAVA\Adv_Java_Project\teamflow-ui>npm run dev
+
+=>npm install react-router-dom
+=>npm list @mui/material
+
